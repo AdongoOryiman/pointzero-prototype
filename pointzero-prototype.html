@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PointZero // Decision Governance Prototype</title>
+    <!-- Tailwind CSS for clean, rapid, modern utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN for responsive visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts for sleek tech-forward modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0b0f19;
+            color: #f3f4f6;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4b5563;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-[#090d16] flex flex-col justify-between py-6 px-4 sm:px-6 lg:px-8">
+
+    <!-- Top Navigation Header -->
+    <header class="max-w-6xl w-full mx-auto mb-8">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-800 pb-4 gap-4">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+                    <h1 class="text-xl font-bold tracking-wider text-white uppercase font-mono">PointZero // Control Matrix</h1>
+                </div>
+                <p class="text-xs text-slate-400 mt-1 uppercase tracking-widest">Fintech Scale-Risk Decision Governance tool</p>
+            </div>
+            <div class="bg-indigo-950/40 border border-indigo-500/20 px-3 py-1.5 rounded text-xs font-mono text-indigo-400 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                OFFLINE PROTOYPE MODE
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-auto">
+        
+        <!-- Left Panel: Input Configuration Form (5 Columns Grid) -->
+        <section class="lg:col-span-5 bg-slate-900/60 border border-slate-800/80 rounded-xl p-6 shadow-xl backdrop-blur-md">
+            <div class="mb-5 border-b border-slate-800 pb-3">
+                <h2 class="text-lg font-semibold text-white tracking-tight flex items-center gap-2">
+                    <!-- Control Sliders Icon -->
+                    <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    Evaluate Parameters
+                </h2>
+                <p class="text-xs text-slate-400">Configure decision settings to live-calculate contagion vector</p>
+            </div>
+
+            <form id="evaluationForm" class="space-y-5" onsubmit="event.preventDefault();">
+                
+                <!-- Decision Type Selection -->
+                <div>
+                    <label for="decisionType" class="block text-xs font-semibold text-slate-300 uppercase tracking-widest mb-2">
+                        Decision Type <span class="text-indigo-400 text-[10px] font-mono ml-1">Score: +3</span>
+                    </label>
+                    <select id="decisionType" class="w-full bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded px-3 py-2.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-indigo-500 font-medium transition cursor-pointer">
+                        <option value="Pricing Change">Pricing Change (e.g., fee alterations)</option>
+                        <option value="Access Restriction">Access Restriction (e.g., account limits/blocks)</option>
+                        <option value="Transaction Limit">Transaction Limit (e.g., flow capping)</option>
+                    </select>
+                    <p class="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
+                        Financial restrictions are extremely sensitive; they directly impact user liquidity and trigger rapid backlashes.
+                    </p>
+                </div>
+
+                <!-- User exposure scale -->
+                <div>
+                    <span class="block text-xs font-semibold text-slate-300 uppercase tracking-widest mb-2">
+                        Scale of Users <span id="scaleLabel" class="text-emerald-400 text-[10px] font-mono ml-1">Score: +0</span>
+                    </span>
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="relative flex flex-col items-center justify-center bg-slate-950 border border-slate-800 rounded px-3 py-2.5 text-center cursor-pointer hover:bg-slate-900 transition-all select-none">
+                            <input type="radio" name="scale" value="Low" class="sr-only" checked>
+                            <span class="text-xs font-semibold text-slate-300">LOW</span>
+                            <span class="text-[10px] text-slate-500 mt-1 font-mono">+0 Pts</span>
+                        </label>
+                        <label class="relative flex flex-col items-center justify-center bg-slate-950 border border-slate-800 rounded px-3 py-2.5 text-center cursor-pointer hover:bg-slate-900 transition-all select-none">
+                            <input type="radio" name="scale" value="Medium" class="sr-only">
+                            <span class="text-xs font-semibold text-slate-300">MEDIUM</span>
+                            <span class="text-[10px] text-slate-500 mt-1 font-mono">+1 Pts</span>
+                        </label>
+                        <label class="relative flex flex-col items-center justify-center bg-slate-950 border border-slate-800 rounded px-3 py-2.5 text-center cursor-pointer hover:bg-slate-900 transition-all select-none">
+                            <input type="radio" name="scale" value="High" class="sr-only">
+                            <span class="text-xs font-semibold text-slate-300">HIGH</span>
+                            <span class="text-[10px] text-slate-500 mt-1 font-mono">+3 Pts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Rollout Speed -->
+                <div>
+                    <span class="block text-xs font-semibold text-slate-300 uppercase tracking-widest mb-2">
+                        Speed of Implementation <span id="speedLabel" class="text-emerald-400 text-[10px] font-mono ml-1">Score: +0</span>
+                    </span>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="relative flex flex-col items-center justify-center bg-slate-950 border border-slate-800 rounded px-3 py-2.5 text-center cursor-pointer hover:bg-slate-900 transition-all select-none col-span-1">
+                            <input type="radio" name="speed" value="Gradual" class="sr-only" checked>
+                            <span class="text-xs font-semibold text-slate-300">GRADUAL</span>
+                            <span class="text-[10px] text-slate-500 mt-1 font-mono">+0 Pts</span>
+                        </label>
+                        <label class="relative flex flex-col items-center justify-center bg-slate-950 border border-slate-800 rounded px-3 py-2.5 text-center cursor-pointer hover:bg-slate-900 transition-all select-none col-span-1">
+                            <input type="radio" name="speed" value="Sudden" class="sr-only">
+                            <span class="text-xs font-semibold text-slate-300">SUDDEN</span>
+                            <span class="text-[10px] text-slate-500 mt-1 font-mono">+2 Pts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Technical Dependency scale -->
+                <div>
+                    <span class="block text-xs font-semibold text-slate-300 uppercase tracking-widest mb-2">
+                        System Dependency <span id="dependencyLabel" class="text-emerald-400 text-[10px] font-mono ml-1">Score: +0</span>
+                    </span>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="relative flex flex-col items-center justify-center bg-slate-950 border border-slate-800 rounded px-3 py-2.5 text-center cursor-pointer hover:bg-slate-900 transition-all select-none col-span-1">
+                            <input type="radio" name="dependency" value="Low" class="sr-only" checked>
+                            <span class="text-xs font-semibold text-slate-300 font-mono">LOW</span>
+                            <span class="text-[10px] text-slate-500 mt-1 font-mono">+0 Pts</span>
+                        </label>
+                        <label class="relative flex flex-col items-center justify-center bg-slate-950 border border-slate-800 rounded px-3 py-2.5 text-center cursor-pointer hover:bg-slate-900 transition-all select-none col-span-1">
+                            <input type="radio" name="dependency" value="High" class="sr-only">
+                            <span class="text-xs font-semibold text-slate-300 font-mono">HIGH</span>
+                            <span class="text-[10px] text-slate-500 mt-1 font-mono">+2 Pts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Analyze Submit Button -->
+                <button type="button" id="analyzeBtn" class="w-full bg-gradient-to-r from-indigo-600 to-indigo-800 hover:from-indigo-500 hover:to-indigo-700 text-white font-medium text-sm py-3 rounded shadow-lg shadow-indigo-950/50 hover:shadow-indigo-500/10 hover:-translate-y-0.5 transition active:translate-y-0 tracking-wider flex items-center justify-center gap-2 cursor-pointer mt-2 font-mono uppercase">
+                    <!-- Sliders Icon -->
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z"></path></svg>
+                    Analyze Decision
+                </button>
+            </form>
+        </section>
+
+        <!-- Right Panel: Dynamic Results Visualization (7 Columns Grid) -->
+        <section class="lg:col-span-7 space-y-6">
+            
+            <!-- Analysis State Box -->
+            <div id="resultBox" class="bg-slate-900/60 border border-slate-800/80 rounded-xl p-6 shadow-xl transition-all duration-300 backdrop-blur-md">
+                
+                <!-- Risk Level Header -->
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-800/80 pb-4 mb-5 gap-4">
+                    <div>
+                        <span class="text-[10px] text-slate-400 uppercase tracking-widest font-mono">GOVERNANCE OUTCOME</span>
+                        <h3 id="riskLevelTitle" class="text-xl font-black mt-1 tracking-wide font-mono">---</h3>
+                    </div>
+                    <div id="riskLevelBadge" class="px-3.5 py-1.5 rounded-full text-xs font-bold font-mono tracking-wider flex items-center gap-1.5">
+                        <span id="badgeIcon"></span>
+                        <span id="badgeText">EVALUATING</span>
+                    </div>
+                </div>
+
+                <!-- Dynamic horizontal threshold meter -->
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 mb-6 relative overflow-visible">
+                    <div class="flex justify-between items-center mb-2.5">
+                        <span class="text-[10px] text-slate-400 font-mono tracking-widest font-bold uppercase flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                            PointZero Risk Threshold Continuum
+                        </span>
+                        <span class="text-[10px] font-mono text-slate-400 uppercase tracking-widest bg-slate-900/60 px-2.5 py-0.5 rounded border border-slate-800">
+                            CRITICAL TRIGGER: <strong class="text-rose-500">7 Pts</strong>
+                        </span>
+                    </div>
+                    
+                    <div class="relative h-3 bg-slate-900 rounded-full overflow-hidden flex items-stretch mb-5 border border-slate-800">
+                        <div id="gaugeTrackSafe" class="h-full transition-all duration-300" style="width: 30%"></div>
+                        <div id="gaugeTrackWarning" class="h-full border-l border-r border-slate-950/40 transition-all duration-300" style="width: 30%"></div>
+                        <div id="gaugeTrackCritical" class="h-full transition-all duration-300" style="width: 40%"></div>
+                    </div>
+
+                    <div class="relative h-10 select-none">
+                        <div id="gaugeTicksWrapper" class="absolute top-0 left-0 right-0 flex justify-between"></div>
+                    </div>
+
+                    <div class="flex justify-between items-center text-[10px] font-mono mt-1 border-t border-slate-900 pt-2.5 text-slate-500">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500/70"></span>
+                            <span>0-3 Standard</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500/70"></span>
+                            <span>4-6 High Caution</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-rose-500/70 animate-pulse"></span>
+                            <span class="text-rose-400/80 font-semibold text-rose-500">7+ Governance Block</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scoring Overview & Visual Canvas Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    
+                    <!-- Left: Large numerical metrics (5 Columns) -->
+                    <div class="md:col-span-4 bg-slate-950/80 border border-slate-850 rounded-xl p-4 text-center">
+                        <span class="text-xs text-slate-500 font-mono tracking-widest uppercase block">RISK FACTOR SCORE</span>
+                        <div class="my-3 flex items-baseline justify-center gap-1">
+                            <span id="totalScoreNum" class="text-5xl font-black tracking-tight text-white font-mono">0</span>
+                            <span class="text-slate-500 font-mono text-base">/10</span>
+                        </div>
+                        <div id="riskMessageBanner" class="text-[11px] font-mono tracking-wider font-semibold py-1 px-2 rounded-md uppercase">
+                            SAFE LIMIT: &le; 3
+                        </div>
+                    </div>
+
+                    <!-- Right: Interactive Chart.js placeholder (7 Columns) -->
+                    <div class="md:col-span-8 bg-slate-950/40 p-3 rounded-lg border border-slate-850 h-52 relative">
+                        <canvas id="riskChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Synthesized System Narrative -->
+                <div class="mt-6 p-4 rounded-lg bg-slate-950/80 border border-slate-850">
+                    <span class="text-[10px] text-slate-400 font-mono font-bold uppercase tracking-widest block mb-2">SYSTEM THREAT SYNTHESIS</span>
+                    <p id="systemExplanation" class="text-sm text-slate-300 leading-relaxed">
+                        Adjust config parameters on the form to run a governance simulation.
+                    </p>
+                </div>
+
+                <!-- Risk breakdown logs -->
+                <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-2.5">
+                    <div class="bg-slate-950/40 rounded-lg p-2.5 border border-slate-850/80">
+                        <span class="text-[9px] text-slate-500 font-mono uppercase block">DECISION TYPE</span>
+                        <span id="labelDecision" class="text-xs font-semibold text-slate-300 block mt-0.5 truncate">---</span>
+                        <span class="text-[10px] text-slate-400 font-mono mt-0.5 block">+3 Pts</span>
+                    </div>
+                    <div class="bg-slate-950/40 rounded-lg p-2.5 border border-slate-850/80">
+                        <span class="text-[9px] text-slate-500 font-mono uppercase block">EXPOSURE SCALE</span>
+                        <span id="labelScale" class="text-xs font-semibold text-slate-300 block mt-0.5 truncate">---</span>
+                        <span id="ptsScale" class="text-[10px] text-slate-400 font-mono mt-0.5 block">+0 Pts</span>
+                    </div>
+                    <div class="bg-slate-950/40 rounded-lg p-2.5 border border-slate-850/80">
+                        <span class="text-[9px] text-slate-500 font-mono uppercase block">ROLLOUT SPEED</span>
+                        <span id="labelSpeed" class="text-xs font-semibold text-slate-300 block mt-0.5 truncate">---</span>
+                        <span id="ptsSpeed" class="text-[10px] text-slate-400 font-mono mt-0.5 block">+0 Pts</span>
+                    </div>
+                    <div class="bg-slate-950/40 rounded-lg p-2.5 border border-slate-850/80">
+                        <span class="text-[9px] text-slate-500 font-mono uppercase block">DEPENDENCY LEVEL</span>
+                        <span id="labelDependency" class="text-xs font-semibold text-slate-300 block mt-0.5 truncate">---</span>
+                        <span id="ptsDependency" class="text-[10px] text-slate-400 font-mono mt-0.5 block">+0 Pts</span>
+                    </div>
+                </div>
+
+                <!-- Dynamic mitigation advice -->
+                <div class="mt-6 pt-5 border-t border-slate-800/80">
+                    <h4 class="text-xs font-bold text-white uppercase tracking-widest font-mono mb-3 text-indigo-300">RECOMMENDED RISK COUNTERMEASURES</h4>
+                    <ul id="mitigationSteps" class="space-y-2 text-xs text-slate-400">
+                        <li class="flex items-start gap-2">
+                            <span class="text-indigo-400 mt-0.5 font-mono">•</span>
+                            <span>Click "Analyze Decision" to populate actionable risk mitigations.</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-6xl w-full mx-auto mt-8 pt-4 border-t border-slate-800 text-center">
+        <p class="text-xs text-slate-500 font-mono uppercase tracking-wider">&copy; 2026 PointZero Decision Labs // All Rights Reseved. Secure Sandbox Sandbox Environment.</p>
+    </footer>
+
+    <!-- Applet Scripting -->
+    <script>
+        // 1. Core State & Variable Registration
+        let chartInstance = null;
+        
+        // Element caching
+        const decisionSelect = document.getElementById('decisionType');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const form = document.getElementById('evaluationForm');
+
+        // Dynamic result elements
+        const totalScoreNum = document.getElementById('totalScoreNum');
+        const riskLevelTitle = document.getElementById('riskLevelTitle');
+        const riskLevelBadge = document.getElementById('riskLevelBadge');
+        const badgeIcon = document.getElementById('badgeIcon');
+        const badgeText = document.getElementById('badgeText');
+        const riskMessageBanner = document.getElementById('riskMessageBanner');
+        const systemExplanation = document.getElementById('systemExplanation');
+        
+        // Form score label displays
+        const scaleLabel = document.getElementById('scaleLabel');
+        const speedLabel = document.getElementById('speedLabel');
+        const dependencyLabel = document.getElementById('dependencyLabel');
+        
+        // Breakdown Labels
+        const labelDecision = document.getElementById('labelDecision');
+        const labelScale = document.getElementById('labelScale');
+        const labelSpeed = document.getElementById('labelSpeed');
+        const labelDependency = document.getElementById('labelDependency');
+        
+        const ptsScale = document.getElementById('ptsScale');
+        const ptsSpeed = document.getElementById('ptsSpeed');
+        const ptsDependency = document.getElementById('ptsDependency');
+        
+        const mitigationList = document.getElementById('mitigationSteps');
+
+        // 2. Selectable style adjustments mapping
+        // Handles manual input highlights to give clickable cards a custom outline glow
+        function updateFormUIStyles() {
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                const card = radio.closest('label');
+                if (radio.checked) {
+                    card.classList.remove('border-slate-800', 'bg-slate-950');
+                    card.classList.add('border-indigo-500/80', 'bg-indigo-950/20', 'ring-1', 'ring-indigo-500/20');
+                } else {
+                    card.classList.add('border-slate-800', 'bg-slate-950');
+                    card.classList.remove('border-indigo-500/80', 'bg-indigo-950/20', 'ring-1', 'ring-indigo-500/20');
+                }
+            });
+        }
+
+        // 3. Score calculation logic
+        function runEvaluation() {
+            // Read values
+            const decisionType = decisionSelect.value;
+            const scale = document.querySelector('input[name="scale"]:checked').value;
+            const speed = document.querySelector('input[name="speed"]:checked').value;
+            const dependency = document.querySelector('input[name="dependency"]:checked').value;
+
+            // Score logic matching Requirements:
+            // High users = +3, Medium = +1, Low = +0
+            let scaleScore = 0;
+            if (scale === 'High') {
+                scaleScore = 3;
+                scaleLabel.textContent = 'Score: +3';
+                scaleLabel.className = 'text-amber-400 text-[10px] font-mono ml-1';
+            } else if (scale === 'Medium') {
+                scaleScore = 1;
+                scaleLabel.textContent = 'Score: +1';
+                scaleLabel.className = 'text-indigo-400 text-[10px] font-mono ml-1';
+            } else {
+                scaleLabel.textContent = 'Score: +0';
+                scaleLabel.className = 'text-slate-400 text-[10px] font-mono ml-1';
+            }
+
+            // Sudden change = +2, Gradual = +0
+            let speedScore = 0;
+            if (speed === 'Sudden') {
+                speedScore = 2;
+                speedLabel.textContent = 'Score: +2';
+                speedLabel.className = 'text-amber-400 text-[10px] font-mono ml-1';
+            } else {
+                speedLabel.textContent = 'Score: +0';
+                speedLabel.className = 'text-slate-400 text-[10px] font-mono ml-1';
+            }
+
+            // High dependency = +2, Low = +0
+            let dependencyScore = 0;
+            if (dependency === 'High') {
+                dependencyScore = 2;
+                dependencyLabel.textContent = 'Score: +2';
+                dependencyLabel.className = 'text-amber-400 text-[10px] font-mono ml-1';
+            } else {
+                dependencyLabel.textContent = 'Score: +0';
+                dependencyLabel.className = 'text-slate-400 text-[10px] font-mono ml-1';
+            }
+
+            // Financial restriction (pricing, access thresholds, transaction limits value) = +3
+            // In our select options, all 3 choices fall into this category, satisfying rule "+3"
+            const decisionScore = 3;
+
+            const totalScore = decisionScore + scaleScore + speedScore + dependencyScore;
+
+            // Update Breakdown Panel
+            labelDecision.textContent = decisionType;
+            labelScale.textContent = scale;
+            labelSpeed.textContent = speed;
+            labelDependency.textContent = dependency;
+
+            ptsScale.textContent = `+${scaleScore} Pts`;
+            ptsSpeed.textContent = `+${speedScore} Pts`;
+            ptsDependency.textContent = `+${dependencyScore} Pts`;
+
+            // UI feedback based on thresholds
+            // 0-3 → SAFE (green)
+            // 4-6 → APPROACHING THRESHOLD (yellow)
+            // 7+ → POINTZERO RISK (red)
+            let category = '';
+            let bgClass = '';
+            let borderClass = '';
+            let textClass = '';
+            let alertLevelInfo = '';
+            let iconSvg = '';
+
+            if (totalScore <= 3) {
+                category = 'SAFE';
+                bgClass = 'bg-emerald-950/40 text-emerald-400 border-emerald-500/20';
+                textClass = 'text-emerald-400';
+                alertLevelInfo = 'SAFE LIMIT: <= 3';
+                iconSvg = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>`;
+            } else if (totalScore <= 6) {
+                category = 'APPROACHING THRESHOLD';
+                bgClass = 'bg-amber-950/40 text-amber-400 border-amber-500/20';
+                textClass = 'text-amber-400';
+                alertLevelInfo = 'REACHING WARNING THRESHOLD';
+                iconSvg = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
+            } else {
+                category = 'POINTZERO RISK';
+                bgClass = 'bg-rose-950/50 text-rose-400 border-rose-500/30 animate-pulse';
+                textClass = 'text-rose-500';
+                alertLevelInfo = 'CRITICAL BREACH WARNING';
+                iconSvg = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" class="animate-bounce"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
+            }
+
+            // Assign values to UI
+            totalScoreNum.textContent = totalScore;
+            totalScoreNum.className = `text-5xl font-black tracking-tight font-mono transition ${textClass}`;
+            
+            riskLevelTitle.textContent = category;
+            riskLevelTitle.className = `text-xl font-bold mt-1 tracking-wide font-mono ${textClass}`;
+            
+            riskLevelBadge.className = `px-3.5 py-1.5 rounded-full text-xs font-bold font-mono tracking-wider flex items-center gap-1.5 border ${bgClass}`;
+            badgeIcon.innerHTML = iconSvg;
+            badgeText.textContent = category;
+
+            riskMessageBanner.textContent = alertLevelInfo;
+            riskMessageBanner.className = `text-[10px] font-mono tracking-wider font-semibold py-1 px-2 rounded-md uppercase ${bgClass} mt-2 inline-block`;
+
+            // Synthesize short dynamic explanation
+            let typeDesc = "Pricing adjustments";
+            if (decisionType === 'Access Restriction') typeDesc = "Access restrictions";
+            if (decisionType === 'Transaction Limit') typeDesc = "Transaction limit adjustments";
+
+            let narrative = "";
+            if (totalScore <= 3) {
+                narrative = `${typeDesc} deployed gradually to low scale pose low operational risk. System dependency is currently decoupled; operational channels can absorb support queries without structural bottleneck.`;
+            } else if (totalScore <= 6) {
+                narrative = `Proposed ${typeDesc.toLowerCase()} is entering boundary thresholds. ` + 
+                            (speed === 'Sudden' ? "The sudden implementation creates an immediate risk premium since users lack lead warning. " : "Staged rollouts mitigate immediate user reactions, but ") + 
+                            (scale === 'High' || scale === 'Medium' ? "expanded exposure scale will multiply standard query backlogs." : "low user volumes keep immediate feedback manageable.") +
+                            " Consider decoupling secondary microservice dependencies before deploying.";
+            } else {
+                narrative = `CRITICAL EXPOSURE DETECTED: This ${typeDesc.toLowerCase()} triggers PointZero risk limits. ` +
+                            (scale === 'High' ? "High User Scale ensures mass concurrency. " : "") + 
+                            (speed === 'Sudden' ? "Sudden implementation deprives customer operations of readiness windows. " : "") +
+                            (dependency === 'High' ? "High System Dependency ensures internal system and external API limits may trigger race conditions." : "") +
+                            " Rapid user reaction, saturated server resources, and regulatory/legal consequences have high probability of spiraling out of containment limits.";
+            }
+            systemExplanation.textContent = narrative;
+
+            // Update Track Filled colors for Continuum gauge
+            const trackSafe = document.getElementById('gaugeTrackSafe');
+            const trackWarning = document.getElementById('gaugeTrackWarning');
+            const trackCritical = document.getElementById('gaugeTrackCritical');
+
+            if (totalScore <= 3) {
+                trackSafe.className = 'h-full transition-all duration-300 bg-gradient-to-r from-emerald-600 to-emerald-400';
+                trackWarning.className = 'h-full border-l border-r border-slate-950/40 transition-all duration-300 bg-emerald-600/10';
+                trackCritical.className = 'h-full transition-all duration-300 bg-rose-900/10';
+            } else if (totalScore <= 6) {
+                trackSafe.className = 'h-full transition-all duration-300 bg-emerald-600/10';
+                trackWarning.className = 'h-full border-l border-r border-slate-950/40 transition-all duration-300 bg-gradient-to-r from-amber-600 to-amber-400';
+                trackCritical.className = 'h-full transition-all duration-300 bg-rose-900/10';
+            } else {
+                trackSafe.className = 'h-full transition-all duration-300 bg-emerald-600/10';
+                trackWarning.className = 'h-full border-l border-r border-slate-950/40 transition-all duration-300 bg-amber-600/10';
+                trackCritical.className = 'h-full transition-all duration-300 bg-gradient-to-r from-rose-700 via-rose-500 to-red-600 animate-pulse';
+            }
+
+            // Build ticks and active label placement dynamically
+            const ticksWrapper = document.getElementById('gaugeTicksWrapper');
+            ticksWrapper.innerHTML = '';
+            for (let idx = 0; idx <= 10; idx++) {
+                const isCurrent = idx === totalScore;
+                const isThresholdBorder = idx === 3 || idx === 6 || idx === 7;
+                
+                let tickColor = 'bg-slate-800';
+                if (isThresholdBorder) tickColor = idx === 3 ? 'bg-emerald-500/50' : idx === 6 ? 'bg-amber-500/50' : 'bg-rose-500/60';
+                if (isCurrent) tickColor = 'bg-white h-2.5 z-10';
+
+                let tColor = 'text-slate-500';
+                if (isCurrent) {
+                    tColor = idx <= 3 
+                        ? 'text-emerald-400 font-bold scale-110' 
+                        : idx <= 6 
+                            ? 'text-amber-400 font-bold scale-110' 
+                            : 'text-rose-450 font-bold scale-110';
+                } else if (isThresholdBorder) {
+                    tColor = 'text-slate-400 font-medium';
+                }
+
+                const container = document.createElement('div');
+                container.className = 'flex flex-col items-center';
+                container.style.position = 'absolute';
+                container.style.left = `${(idx / 10) * 100}%`;
+                container.style.transform = 'translateX(-50%)';
+
+                let subText = '';
+                if (idx === 3 && !isCurrent) subText = '<span class="absolute -top-7 text-[8px] text-emerald-500/40 font-mono uppercase tracking-tighter whitespace-nowrap">SAFE MAX</span>';
+                if (idx === 6 && !isCurrent) subText = '<span class="absolute -top-7 text-[8px] text-amber-500/45 font-mono uppercase tracking-tighter whitespace-nowrap">WARN MAX</span>';
+                if (idx === 7 && !isCurrent) subText = '<span class="absolute -top-7 text-[8px] text-rose-500/45 font-mono uppercase tracking-tighter whitespace-nowrap">POINTZERO</span>';
+
+                let indicatorTag = '';
+                if (isCurrent) {
+                    indicatorTag = `
+                      <div class="absolute -top-10 bg-indigo-600 text-white font-sans text-[8px] font-bold px-1.5 py-0.5 rounded shadow-lg shadow-black/80 flex items-center gap-1 uppercase tracking-widest whitespace-nowrap border border-indigo-400/30">
+                        <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                        ACTIVE (${idx})
+                      </div>
+                    `;
+                }
+
+                container.innerHTML = `
+                    <div class="w-0.5 h-1.5 transition-all duration-300 ${tickColor} rounded"></div>
+                    <span class="mt-1 font-mono text-[10px] transition-all duration-300 ${tColor}">${idx}</span>
+                    ${subText}
+                    ${indicatorTag}
+                `;
+                ticksWrapper.appendChild(container);
+            }
+
+            // Generate Actionable Mitigation Recommendations
+            generateMitigations(decisionType, scale, speed, dependency, totalScore);
+
+            // Update/Create Chart.js
+            updateVisualChart(totalScore);
+        }
+
+        // 4. Dynamic Counter-Measure Advisory Algorithm
+        function generateMitigations(decision, scale, speed, dependency, totalScore) {
+            mitigationList.innerHTML = '';
+            const steps = [];
+
+            if (totalScore <= 3) {
+                steps.push("Perform standard dark-launch sanity checks in staging environments.");
+                steps.push("Verify event dispatch trackers are monitoring basic transactional health.");
+                steps.push("Notify customer support desks during daily sync of non-breaking update.");
+            } else {
+                // If financial decision
+                steps.push("Execute pre-computation simulations to review ledger impact.");
+
+                // If high scale
+                if (scale === 'High' || scale === 'Medium') {
+                    steps.push("Set strict percentage-based rollouts (e.g., 1% -> 5% -> 25% -> 100%) to isolate error vectors.");
+                    steps.push("Pre-stage an auxiliary customer service triage queue to handle support spikes.");
+                }
+
+                // If sudden
+                if (speed === 'Sudden') {
+                    steps.push("Install dynamic kill-switches (force rollbacks) triggered immediately if feedback loops break.");
+                    steps.push("Convert rollout window to off-peak banking hours (e.g., Sunday 02:00 AM UTC).");
+                } else {
+                    steps.push("Ensure a minimum 72-hour delay window is scheduled between staging signoff and production deployment.");
+                }
+
+                // If high technical dependency
+                if (dependency === 'High') {
+                    steps.push("Enable circuit breakers on upstream ledger providers to prevent infinite queue loops.");
+                    steps.push("Enable real-time latency monitoring on dependent database read queries.");
+                }
+
+                // Critical Risk action
+                if (totalScore >= 7) {
+                    steps.push("MANDATORY CONTROL GATE: Secure primary VP of Infrastructure and VP of Product compliance authorization.");
+                }
+            }
+
+            steps.forEach(step => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start gap-2.5 text-slate-300';
+                li.innerHTML = `<span class="text-indigo-400 font-mono mt-0.5">•</span> <span>${step}</span>`;
+                mitigationList.appendChild(li);
+            });
+        }
+
+        // 5. Chart.js visual gauge rendering engine
+        function updateVisualChart(score) {
+            const ctx = document.getElementById('riskChart').getContext('2d');
+            
+            // Highlight color based on score thresholds
+            let activeColor = '#10b981'; // Emerald
+            let activeBgColor = 'rgba(16, 185, 129, 0.15)';
+            if (score > 3 && score <= 6) {
+                activeColor = '#f59e0b'; // Amber
+                activeBgColor = 'rgba(245, 158, 11, 0.15)';
+            } else if (score > 6) {
+                activeColor = '#ef4444'; // Rose/Red
+                activeBgColor = 'rgba(239, 68, 68, 0.15)';
+            }
+
+            const dataValues = [score, 6]; // Index 0 is score, Index 1 is threshold boundary
+            
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Current Decision Score', 'Governance Safety Threshold'],
+                    datasets: [{
+                        data: [score, 6],
+                        backgroundColor: [activeColor, 'rgba(255, 255, 255, 0.15)'],
+                        borderColor: [activeColor, '#475569'],
+                        borderWidth: 1.5,
+                        borderRadius: 4,
+                        barThickness: 28
+                    }]
+                },
+                options: {
+                    indexAxis: 'y', // Horizontal bars
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#0f172a',
+                            titleColor: '#e2e8f0',
+                            bodyColor: '#94a3b8',
+                            borderColor: '#334155',
+                            borderWidth: 1,
+                            callbacks: {
+                                label: function(context) {
+                                    return `Score: ${context.parsed.x}/10`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            min: 0,
+                            max: 10,
+                            grid: { color: 'rgba(51, 65, 85, 0.3)' },
+                            ticks: {
+                                stepSize: 1,
+                                color: '#94a3b8',
+                                font: { family: 'JetBrains Mono', size: 10 }
+                            }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: {
+                                color: '#f1f5f9',
+                                font: { family: 'Outfit', size: 11, weight: 'bold' }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // 6. Hook Listeners for Interactive Live-Calculations
+        document.addEventListener('DOMContentLoaded', () => {
+            updateFormUIStyles();
+            runEvaluation();
+            
+            // Listen for radio selection updates
+            form.querySelectorAll('input').forEach(input => {
+                input.addEventListener('change', () => {
+                    updateFormUIStyles();
+                    runEvaluation(); // Continuous recalculation for state feedback!
+                });
+            });
+
+            // Handle manual Analyze button
+            analyzeBtn.addEventListener('click', () => {
+                const box = document.getElementById('resultBox');
+                // Pulse feedback to simulate deep assessment
+                box.classList.add('scale-[1.01]', 'border-indigo-500/40');
+                setTimeout(() => {
+                    box.classList.remove('scale-[1.01]', 'border-indigo-500/40');
+                }, 300);
+                runEvaluation();
+            });
+            
+            // Selection dropdown listener
+            decisionSelect.addEventListener('change', runEvaluation);
+        });
+    </script>
+</body>
+</html>
